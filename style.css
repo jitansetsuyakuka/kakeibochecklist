@@ -1,0 +1,314 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background: linear-gradient(135deg, #FFF9E5 0%, #FFE5B4 50%, #FFD7A8 100%);
+    min-height: 100vh;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 420px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(255, 140, 0, 0.2);
+    overflow: hidden;
+}
+
+/* ヘッダー */
+header {
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+    padding: 30px 20px;
+    text-align: center;
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '✨';
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 2rem;
+    animation: sparkle 2s infinite;
+}
+
+header::after {
+    content: '✨';
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 2rem;
+    animation: sparkle 2s infinite 1s;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1.4;
+}
+
+.subtitle {
+    font-size: 0.75rem;
+    opacity: 0.95;
+    line-height: 1.5;
+}
+
+/* プログレスバー */
+.progress-bar {
+    position: relative;
+    height: 40px;
+    background: #FFF9E5;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #FFD700 0%, #FF8C00 100%);
+    transition: width 0.5s ease;
+    width: 0;
+}
+
+.progress-text {
+    position: relative;
+    z-index: 1;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #FF8C00;
+    text-shadow: 0 0 3px #FFFFFF;
+}
+
+/* メインコンテンツ */
+main {
+    padding: 20px;
+}
+
+.step-section {
+    margin-bottom: 25px;
+    background: #FFFBF0;
+    border-radius: 15px;
+    padding: 18px;
+    border: 3px solid #FFD700;
+    box-shadow: 0 3px 10px rgba(255, 140, 0, 0.15);
+}
+
+.step-header {
+    margin-bottom: 15px;
+}
+
+.step-number {
+    display: inline-block;
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+    color: #FFFFFF;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.step-header h2 {
+    font-size: 1.1rem;
+    color: #FF8C00;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* チェックリスト */
+.checklist {
+    list-style: none;
+}
+
+.checklist li {
+    margin-bottom: 12px;
+}
+
+.checklist label {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    position: relative;
+    padding-left: 35px;
+    line-height: 1.5;
+}
+
+.checklist input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    height: 22px;
+    width: 22px;
+    background-color: #FFFFFF;
+    border: 2px solid #FFD700;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.checklist label:hover .checkmark {
+    background-color: #FFF9E5;
+    transform: scale(1.1);
+}
+
+.checklist input[type="checkbox"]:checked ~ .checkmark {
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+    border-color: #FF8C00;
+}
+
+.checklist input[type="checkbox"]:checked ~ .checkmark::after {
+    content: '✓';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.checklist input[type="checkbox"]:checked ~ .text {
+    color: #999999;
+    text-decoration: line-through;
+}
+
+.checklist .text {
+    font-size: 0.85rem;
+    color: #333333;
+    transition: all 0.3s ease;
+}
+
+/* まとめセクション */
+.summary-section {
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    color: #FFFFFF;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+}
+
+.summary-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.summary-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.summary-text strong {
+    font-size: 1rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* フッター */
+footer {
+    padding: 25px 20px;
+    text-align: center;
+    background: #FFFBF0;
+    border-top: 3px solid #FFD700;
+}
+
+.reset-button {
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 140, 0, 0.3);
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.reset-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 140, 0, 0.4);
+}
+
+.reset-button:active {
+    transform: translateY(0);
+}
+
+.signature {
+    font-size: 1rem;
+    color: #FF8C00;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.links a {
+    display: block;
+    color: #FF8C00;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 10px;
+    background: #FFFFFF;
+    border: 2px solid #FFD700;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.links a:hover {
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(255, 140, 0, 0.3);
+}
+
+/* スマホ対応 */
+@media (max-width: 375px) {
+    h1 {
+        font-size: 1.3rem;
+    }
+    
+    .subtitle {
+        font-size: 0.7rem;
+    }
+    
+    .step-header h2 {
+        font-size: 1rem;
+    }
+    
+    .checklist .text {
+        font-size: 0.8rem;
+    }
+}
